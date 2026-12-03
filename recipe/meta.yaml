@@ -1,6 +1,6 @@
-{% set python_min = "3.12.0" %}
+{% set python_min = "3.13.0" %}
 {% set name = "fractal-server" %}
-{% set version = "2.23.4" %}
+{% set version = "2.28.1" %}
 
 package:
   name: {{ name|lower }}
@@ -8,11 +8,11 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/fractal_server-{{ version }}.tar.gz
-  sha256: 30301bf232bbc0f2ab9d984acc308e4108c8619940d547d99b57ecf74f10735a
+  sha256: 06bf74febff83e4c33489d60fd8135923bd856e6840f077fab8369e4f8eb0f2d
 
 build:
   entry_points:
-    - fractalctl = fractal_server.__main__:run
+    - fractalctl = fractal_server.cli.__main__:run
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
@@ -23,26 +23,25 @@ requirements:
     - uv-build >=0.9.18,<0.10.0
     - pip
   run:
-    - httpx
-    - httpx-oauth
+    - httpx >=0.29.0,<0.30.0
+    - httpx-oauth >=0.13
     - invoke
     - paramiko >=5.0.0,<5.1.0
     - starlette >=1.3.1
     - tomli-w >=1.2.0,<1.3.0
-    - python >={{ python_min }},<3.15
-    - fastapi >=0.136.0,<0.137.0
-    - sqlmodel ==0.0.38
-    - sqlalchemy >=2.0.23,<2.1
+    - python >={{ python_min }},<3.16
+    - fastapi >=0.165.0,<0.166.0
+    - sqlalchemy >=2.1.1,<2.2.0
     - fastapi-users >=15,<16
     - alembic >=1.13.1,<2.0.0
-    - uvicorn >=0.46.0,<0.47.0
+    - uvicorn >=0.54.0,<0.55.0
     - uvicorn-worker ==0.4.0
-    - pydantic >=2.13.0,<2.14.0
-    - pydantic-settings ==2.14.0
+    - pydantic >=2.14.0,<2.15.0
+    - pydantic-settings >=2.16.1,<2.17.0
     - packaging >=26.0.0,<27.0.0
-    - fabric >=3.2.2,<3.3.0
-    - gunicorn >=26,<27
-    - psycopg >=3.1.0,<4.0.0
+    - fabric >=3.2.3,<3.3.0
+    - gunicorn >=27.0.1,<28
+    - psycopg >=3.3.0,<4.0.0
 
 test:
   imports:
