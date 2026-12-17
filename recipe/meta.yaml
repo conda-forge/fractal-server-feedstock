@@ -1,6 +1,6 @@
 {% set python_min = "3.13.0" %}
 {% set name = "fractal-server" %}
-{% set version = "2.28.2" %}
+{% set version = "2.29.0" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/fractal_server-{{ version }}.tar.gz
-  sha256: 7a4fa64db05bf1b978cf50ab15cfce68e7b2507bc35b8d5cff1cad2493e23161
+  sha256: cb3ff2f029a512da4ec12061b3046a9241535ab5bea59ca5ca114e6da09dcf4e
 
 build:
   entry_points:
