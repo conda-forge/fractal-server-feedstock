@@ -1,6 +1,6 @@
 {% set python_min = "3.13.0" %}
 {% set name = "fractal-server" %}
-{% set version = "2.29.0" %}
+{% set version = "2.29.2" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/fractal_server-{{ version }}.tar.gz
-  sha256: cb3ff2f029a512da4ec12061b3046a9241535ab5bea59ca5ca114e6da09dcf4e
+  sha256: 1238c6744360cd5f90a48efca6b4addfaf111d2b948aafcb6b871ed75b49eb2c
 
 build:
   entry_points:
@@ -23,25 +23,27 @@ requirements:
     - uv-build >=0.9.18,<0.10.0
     - pip
   run:
-    - httpx >=0.29.0,<0.30.0
-    - httpx-oauth >=0.13
-    - invoke
-    - paramiko >=5.0.0,<5.1.0
-    - starlette >=1.3.1
-    - tomli-w >=1.2.0,<1.3.0
     - python >={{ python_min }},<3.16
-    - fastapi >=0.165.0,<0.166.0
+    - fastapi >=0.168.0,<0.169.0
     - sqlalchemy >=2.1.1,<2.2.0
     - fastapi-users >=15,<16
+    - httpx-oauth >=0.13
+    - httpx >=0.29.0,<0.30.0
+    - pwdlib
+    - pyjwt >=2.15.0,<3.0.0
     - alembic >=1.13.1,<2.0.0
-    - uvicorn >=0.54.0,<0.55.0
+    - uvicorn >=0.58.0,<0.59.0
     - uvicorn-worker ==0.4.0
     - pydantic >=2.14.0,<2.15.0
     - pydantic-settings >=2.16.1,<2.17.0
     - packaging >=26.0.0,<27.0.0
     - fabric >=3.2.3,<3.3.0
+    - invoke
+    - paramiko >=5.0.0,<5.1.0
     - gunicorn >=27.0.1,<28
     - psycopg >=3.3.0,<4.0.0
+    - tomli-w >=1.2.0,<1.3.0
+    - starlette >=1.3.1
 
 test:
   imports:
